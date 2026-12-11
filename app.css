@@ -1,0 +1,675 @@
+/* =======================================================
+   BASIS
+======================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family: "Segoe UI", Tahoma, sans-serif;
+
+    min-height: 100vh;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #4c3218 0%,
+            #76502a 50%,
+            #8f6845 100%
+        );
+
+    color: #222;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.app-container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* =======================================================
+   HEADER
+======================================================= */
+
+.header {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.club-logo-container {
+
+    margin-bottom: 15px;
+}
+
+.club-logo {
+
+    width: 280px;
+    max-width: 75%;
+
+    height: auto;
+
+    filter:
+        drop-shadow(
+            0 6px 12px rgba(0,0,0,.35)
+        );
+}
+
+.header h1 {
+
+    color: #fff;
+
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 2px 6px rgba(0,0,0,.4);
+}
+
+.location-logo-container {
+
+    margin-bottom: 20px;
+}
+
+.location-logo {
+
+    width: 120px;
+
+    height: auto;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.3);
+}
+
+.kegelbild {
+
+    width: 320px;
+
+    max-width: 90%;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.35);
+}
+
+/* =======================================================
+   KARTEN
+======================================================= */
+
+.card {
+
+    background: rgba(255,255,255,.96);
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    margin-bottom: 24px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.25);
+}
+
+.card h2 {
+
+    color: #6b421d;
+
+    margin-bottom: 18px;
+}
+
+.card h3 {
+
+    margin-bottom: 10px;
+}
+
+/* =======================================================
+   ANWESENHEIT
+======================================================= */
+
+.attendance-list {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(180px, 1fr)
+        );
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.attendance-list label {
+
+    background: #f3f3f3;
+
+    border-radius: 12px;
+
+    padding: 12px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.attendance-list label:hover {
+
+    background: #e8e8e8;
+}
+
+.attendance-list input {
+
+    margin-right: 8px;
+}
+
+.guest-section {
+
+    margin-bottom: 20px;
+}
+
+.guest-checkbox {
+
+    display: inline-block;
+
+    margin-bottom: 10px;
+}
+
+#guestName {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #ccc;
+}
+
+/* =======================================================
+   BUTTONS
+======================================================= */
+
+.primary-button {
+
+    background: #8b5a2b;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px 28px;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    transition: .2s;
+}
+
+.primary-button:hover {
+
+    background: #6f451f;
+}
+
+.primary-button:disabled {
+
+    opacity: .6;
+
+    cursor: not-allowed;
+}
+
+/* =======================================================
+   SITZORDNUNG
+======================================================= */
+
+.club-subtitle {
+
+    text-align: center;
+
+    color: #6b421d;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+
+.virtual-table {
+
+    background:
+        linear-gradient(
+            135deg,
+            #a87446,
+            #8b5a2b,
+            #6f451f
+        );
+
+    border-radius: 30px;
+
+    padding: 30px;
+
+    box-shadow:
+        inset 0 0 30px rgba(0,0,0,.25),
+        0 8px 25px rgba(0,0,0,.35);
+}
+
+.seat-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 16px;
+}
+
+.seat {
+
+    flex: 1;
+
+    text-align: center;
+
+    background: rgba(255,255,255,.95);
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.seat:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.25);
+}
+
+.seat.empty {
+
+    background:
+        rgba(255,255,255,.15);
+
+    border:
+        2px dashed rgba(255,255,255,.35);
+
+    color: #fff;
+
+    cursor: default;
+}
+
+.guest-row {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 25px;
+}
+
+.guest-row .seat {
+
+    max-width: 320px;
+}
+
+/* =======================================================
+   KREIDETAFEL
+======================================================= */
+
+.table-wrapper {
+
+background-image:
+    radial-gradient(
+        circle at 15% 20%,
+        rgba(255,255,255,.04),
+        transparent 40%
+    ),
+    radial-gradient(
+        circle at 80% 70%,
+        rgba(255,255,255,.03),
+        transparent 35%
+    ),
+    linear-gradient(
+        135deg,
+        #324137,
+        #263128 45%,
+        #1f261f 100%
+    );
+
+    border:
+        14px solid #8b5a2b;
+
+    border-radius: 18px;
+
+    padding: 15px;
+
+    box-shadow:
+        inset 0 0 25px rgba(255,255,255,.05),
+        0 8px 25px rgba(0,0,0,.35);
+
+    overflow-x: auto;
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 1350px;
+
+    background: transparent;
+}
+
+/* =======================================================
+   TABELLENKOPF
+======================================================= */
+th {
+
+    background: transparent;
+
+    color: #f5f5f5;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.15rem;
+
+    font-weight: normal;
+
+    padding: 12px;
+
+    border-bottom:
+        2px solid
+        rgba(255,255,255,.35);
+
+    text-shadow:
+        0 0 2px rgba(255,255,255,.25);
+}
+
+/* =======================================================
+   TABELLENZELLEN
+======================================================= */
+
+td {
+
+    background: transparent;
+
+    color: #f5f5f5;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.2rem;
+
+    padding: 10px;
+
+    text-align: center;
+
+    border-bottom:
+        1px dashed rgba(255,255,255,.15);
+}
+
+.player-name {
+
+    color: #ffffff;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.3rem;
+
+    font-weight: normal;
+
+    text-shadow:
+        0 0 2px rgba(255,255,255,.3);
+}
+
+.sum-cell {
+
+    color: #ffe082;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.3rem;
+
+    font-weight: normal;
+
+    text-shadow:
+        0 0 2px rgba(255,224,130,.3);
+}
+
+td:last-child {
+
+    color: #90caf9;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.3rem;
+
+    font-weight: normal;
+}
+
+/* =======================================================
+   COUNTER
+======================================================= */
+
+.counter {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.counter span {
+
+    color: white;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.3rem;
+
+    font-weight: normal;
+
+    min-width: 24px;
+
+    text-shadow:
+        0 0 2px rgba(255,255,255,.2);
+}
+
+.plus,
+.minus {
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.plus {
+
+    background: #388e3c;
+}
+
+.plus:hover {
+
+    background: #2e7d32;
+}
+
+.minus {
+
+    background: #d32f2f;
+}
+
+.minus:hover {
+
+    background: #c62828;
+}
+
+/* =======================================================
+   HIGHLIGHT
+======================================================= */
+
+.highlight {
+
+    animation:
+        flashRow 1.5s ease;
+}
+
+@keyframes flashRow {
+
+    0% {
+        background: #ffe082;
+    }
+
+    100% {
+        background: transparent;
+    }
+}
+
+/* =======================================================
+   ABWESENDE SPIELER
+======================================================= */
+
+.absent-player-row {
+
+    background:
+        rgba(255,255,255,.04) !important;
+
+    font-style: italic;
+}
+
+.absent-player-row td {
+
+    color: #c8e6c9;
+}
+
+.absent-player-row td:last-child {
+
+    color: #90caf9;
+
+    font-weight: 700;
+}
+
+/* =======================================================
+   GESAMTSUMME
+======================================================= */
+
+.grand-total {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    font-family:
+        "Segoe Print",
+        cursive;
+
+    font-size: 1.6rem;
+
+    font-weight: 700;
+
+    color: #2b2b2b;
+}
+
+.finish-container {
+
+    margin-top: 25px;
+
+    text-align: center;
+}
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .header h1 {
+        font-size: 1.4rem;
+    }
+
+    .club-logo {
+        width: 220px;
+    }
+
+    .location-logo {
+        width: 90px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .seat-row {
+        gap: 10px;
+    }
+
+    .seat {
+        font-size: .9rem;
+        padding: 10px;
+    }
+
+    .plus,
+    .minus {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    table {
+        min-width: 1200px;
+    }
+
+}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>KCK05 Kegelabend</title>
+
+    <meta
+        name="theme-color"
+        content="#7b4a12">
+
+    <meta
+        name="description"
+        content="KCK05 Kegelabend Strafenliste">
+
+    <link
+        rel="manifest"
+        href="manifest.json">
+
+    <link
+        rel="icon"
+        href="icons/icon-192.png">
+
+    <link
+        rel="stylesheet"
+        href="app.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+    rel="stylesheet">
+
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Kopfbereich -->
+
+    <header class="header">
+
+        <div class="club-logo-container">
+
+            <img
+                src="images/logo.bmp"
+                alt="KCK05 Logo"
+                class="club-logo">
+
+        </div>
+
+        <h1>
+            KCK05 Kegelabend am
+            <span id="currentDate"></span>
+        </h1>
+
+        <div class="location-logo-container">
+
+            <img
+                src="images/dingdenwappen.jpg"
+                alt="Dingdener Wappen"
+                class="location-logo">
+
+        </div>
+
+        <img
+            src="images/kegelbild.jpg"
+            alt="Kegelbild"
+            class="kegelbild">
+
+    </header>
+
+    <!-- Anwesenheit -->
+
+    <section
+        id="setupSection"
+        class="card">
+
+        <h2>Anwesenheit</h2>
+
+        <div class="attendance-list">
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Wilm">
+                Wilm
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Stefan">
+                Stefan
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Mario">
+                Mario
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Maik">
+                Maik
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Claudius">
+                Claudius
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Michael">
+                Michael
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Oliver">
+                Oliver
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Christian">
+                Christian
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Markus">
+                Markus
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Tim">
+                Tim
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Tobias">
+                Tobias
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked
+                    data-player="Bernd">
+                Bernd
+            </label>
+
+        </div>
+
+        <div class="guest-section">
+
+            <h3>Gast anwesend?</h3>
+
+            <label class="guest-checkbox">
+
+                <input
+                    type="checkbox"
+                    id="guestEnabled">
+
+                Ja
+
+            </label>
+
+            <input
+                type="text"
+                id="guestName"
+                placeholder="Name des Gastes"
+                disabled>
+
+        </div>
+
+        <button
+            id="startButton"
+            class="primary-button">
+
+            Kegelabend starten
+
+        </button>
+
+    </section>
+
+    <!-- Sitzordnung -->
+
+    <section
+        id="tableSection"
+        class="card hidden">
+
+        <h2>Sitzordnung</h2>
+
+        <div class="club-subtitle">
+            KC Kompost 05 • Dingden
+        </div>
+
+        <div
+            id="virtualTable"
+            class="virtual-table">
+
+        </div>
+
+    </section>
+
+    <!-- Strafenliste -->
+
+    <section
+        id="penaltySection"
+        class="card hidden">
+
+        <h2>Strafenliste</h2>
+
+        <div class="table-wrapper">
+
+            <table id="penaltyTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>
+                            Gosse
+                            <br>
+                            0,70 €
+                        </th>
+
+                        <th>
+                            Ratte
+                            <br>
+                            3,00 €
+                        </th>
+
+                        <th>
+                            Alle 9
+                            <br>
+                            3,00 €
+                        </th>
+
+                        <th>
+                            Kranz
+                            <br>
+                            5,00 €
+                        </th>
+
+                        <th>
+                            Kugel einholen
+                            <br>
+                            10,00 €
+                        </th>
+
+                        <th>
+                            Kugel bringen
+                            <br>
+                            3,00 €
+                        </th>
+
+                        <th>
+                            Glocke
+                            <br>
+                            5,00 €
+                        </th>
+
+                        <th>
+                            Arrogantes Kegeln
+                            <br>
+                            5,00 €
+                        </th>
+
+                        <th>Summe</th>
+
+                        <th>Durchschnitt</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="penaltyTableBody">
+
+                    <!-- Wird dynamisch von app.js erzeugt -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Gesamtsumme -->
+
+    <section
+        id="summarySection"
+        class="card hidden">
+
+        <div class="grand-total">
+
+            <span>
+                Gesamte Strafgelder des Abends:
+            </span>
+
+            <strong id="grandTotal">
+                0,00 €
+            </strong>
+
+        </div>
+
+        <div class="finish-container">
+
+            <button
+                id="finishButton"
+                class="primary-button">
+
+                🏁 Kegelabend beenden
+
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+    const today = new Date();
+
+    document
+        .getElementById("currentDate")
+        .textContent =
+        today.toLocaleDateString(
+            "de-DE",
+            {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }
+        );
+
+    const guestEnabled =
+        document.getElementById(
+            "guestEnabled"
+        );
+
+    const guestName =
+        document.getElementById(
+            "guestName"
+        );
+
+    guestEnabled.addEventListener(
+        "change",
+        () => {
+
+            guestName.disabled =
+                !guestEnabled.checked;
+
+            if (!guestEnabled.checked) {
+                guestName.value = "";
+            }
+
+        }
+    );
+
+</script>
+
+<script src="app.js"></script>
+
+<script>
+
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener(
+            "load",
+            () => {
+
+                navigator.serviceWorker
+                    .register("./service-worker.js")
+                    .then(() => {
+
+                        console.log(
+                            "Service Worker registriert"
+                        );
+
+                    })
+                    .catch(error => {
+
+                        console.error(
+                            "Service Worker Fehler:",
+                            error
+                        );
+
+                    });
+
+            }
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
