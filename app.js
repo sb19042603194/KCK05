@@ -240,32 +240,109 @@ function scrollToPlayer(player) {
     }, 1500);
 }
 
+function counterControl(player, type) {
+
+    return `
+        <div class="counter">
+
+            <button
+                class="minus"
+                data-player="${player}"
+                data-type="${type}">
+                -
+            </button>
+
+            <span
+                id="${type}-${sanitize(player)}">
+                0
+            </span>
+
+            <button
+                class="plus"
+                data-player="${player}"
+                data-type="${type}">
+                +
+            </button>
+
+        </div>
+    `;
+}
+
+function attachMiscButtons() {
+
+    document
+        .querySelectorAll(".misc-button")
+        .forEach(btn => {
+
+            btn.addEventListener(
+                "click",
+                () => {
+
+                    const player =
+                        btn.dataset.player;
+
+                    const row =
+                        document.getElementById(
+                            "misc-" +
+                            sanitize(player)
+                        );
+
+                    row.classList.toggle(
+                        "hidden"
+                    );
+
+                    btn.textContent =
+                        row.classList.contains(
+                            "hidden"
+                        )
+                        ? "Sonstiges ▼"
+                        : "Sonstiges ▲";
+
+                }
+            );
+
+        });
+
+}
+
 function buildPenaltyTable() {
 
     const tbody =
-        document.getElementById("penaltyTableBody");
+        document.getElementById(
+            "penaltyTableBody"
+        );
 
     tbody.innerHTML = "";
 
     activePlayers.forEach(player => {
 
-        const tr =
+        const playerRow =
             document.createElement("tr");
 
-        tr.id =
+        playerRow.id =
             "row-" + sanitize(player);
 
-        tr.innerHTML = `
-            <td class="player-name">${player}</td>
+        playerRow.innerHTML = `
+
+            <td class="player-name">
+                ${player}
+            </td>
 
             ${counterCell(player, "gosse")}
+
             ${counterCell(player, "ratte")}
-            ${counterCell(player, "alle9")}
-            ${counterCell(player, "kranz")}
-            ${counterCell(player, "kugelEinholen")}
-            ${counterCell(player, "kugelBringen")}
-            ${counterCell(player, "glocke")}
-            ${counterCell(player, "arrogant")}
+
+            ${counterCell(player, "verlorenesSpiel")}
+
+            <td>
+
+                <button
+                    class="misc-button"
+                    data-player="${player}">
+                    Sonstiges ▼
+                </button>
+
+            </td>
 
             <td
                 class="sum-cell"
@@ -279,11 +356,82 @@ function buildPenaltyTable() {
             </td>
         `;
 
-        tbody.appendChild(tr);
+        tbody.appendChild(playerRow);
+
+        const miscRow =
+            document.createElement("tr");
+
+        miscRow.id =
+            "misc-" + sanitize(player);
+
+        miscRow.className =
+            "misc-row hidden";
+
+        miscRow.innerHTML = `
+            <td colspan="7">
+
+                <div class="misc-content">
+
+                    <div class="misc-item">
+                        <div class="misc-title">
+                            Alle 9 (3 €)
+                        </div>
+                        ${counterControl(player,"alle9")}
+                    </div>
+
+                    <div class="misc-item">
+                        <div class="misc-title">
+                            Kranz (5 €)
+                        </div>
+                        ${counterControl(player,"kranz")}
+                    </div>
+
+                    <div class="misc-item">
+                        <div class="misc-title">
+                            Kugel einholen (10 €)
+                        </div>
+                        ${counterControl(player,"kugelEinholen")}
+                    </div>
+
+                    <div class="misc-item">
+                        <div class="misc-title">
+                            Kugel bringen (3 €)
+                        </div>
+                        ${counterControl(player,"kugelBringen")}
+                    </div>
+
+                    <div class="misc-item">
+                        <div class="misc-title">
+                            Glocke (5 €)
+                        </div>
+                        ${counterControl(player,"glocke")}
+                    </div>
+
+                    <div class="misc-item">
+                        <div class="misc-title">
+                            Arrogantes Kegeln (5 €)
+                        </div>
+                        ${counterControl(player,"arrogant")}
+                    </div>
+
+                    <div class="misc-item">
+                        <div class="misc-title">
+                            Verlorene Fuchsjagd (6 €)
+                        </div>
+                        ${counterControl(player,"verloreneFuchsjagd")}
+                    </div>
+
+                </div>
+
+            </td>
+        `;
+
+        tbody.appendChild(miscRow);
 
     });
 
     attachButtonEvents();
+    attachMiscButtons();
 }
 
 function counterCell(player, type) {
@@ -387,15 +535,33 @@ function updateDisplay(player, type) {
 
 function calculatePlayerSum(player) {
 
-    const data = penaltyData[player];
+    const data =
+        penaltyData[player];
 
     let sum =
-        data.gosse * PENALTIES.gosse +
-        data.ratte * PENALTIES.ratte +
-        data.kugelEinholen * PENALTIES.kugelEinholen +
-        data.kugelBringen * PENALTIES.kugelBringen +
-        data.glocke * PENALTIES.glocke +
-        data.arrogant * PENALTIES.arrogant;
+        data.gosse *
+        PENALTIES.gosse +
+
+        data.ratte *
+        PENALTIES.ratte +
+
+        data.verlorenesSpiel *
+        PENALTIES.verlorenesSpiel +
+
+        data.kugelEinholen *
+        PENALTIES.kugelEinholen +
+
+        data.kugelBringen *
+        PENALTIES.kugelBringen +
+
+        data.glocke *
+        PENALTIES.glocke +
+
+        data.arrogant *
+        PENALTIES.arrogant +
+
+        data.verloreneFuchsjagd *
+        PENALTIES.verloreneFuchsjagd;
 
     activePlayers.forEach(other => {
 
@@ -415,7 +581,6 @@ function calculatePlayerSum(player) {
 
     return sum;
 }
-
 function updateAllTotals() {
 
     let grandTotal = 0;
@@ -474,18 +639,11 @@ function finishKegelabend() {
 
         row.innerHTML = `
             <td>${player}</td>
-
             <td>-</td>
             <td>-</td>
             <td>-</td>
             <td>-</td>
             <td>-</td>
-            <td>-</td>
-            <td>-</td>
-            <td>-</td>
-
-            <td>-</td>
-
             <td>${euro(average)}</td>
         `;
 
