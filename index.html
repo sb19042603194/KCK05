@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -17,38 +18,37 @@
         name="description"
         content="KCK05 Kegelabend Strafenliste">
 
-    <link
-        rel="manifest"
-        href="manifest.json">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="icon" href="icons/icon-192.png">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
     <link
-        rel="icon"
-        href="icons/icon-192.png">
+        href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+        rel="stylesheet">
 
     <link
         rel="stylesheet"
         href="app.css">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link
-    href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
-    rel="stylesheet">
-
 </head>
+
 <body>
 
 <div class="app-container">
 
-    <!-- Kopfbereich -->
-
     <header class="header">
 
-    <h1>
-        KCK05 Kegelabend am
-        <span id="currentDate"></span>
-    </h1>
+        <h1>
+            KCK05 Kegelabend am
+            <span id="currentDate"></span>
+        </h1>
 
     </header>
 
@@ -62,101 +62,18 @@
 
         <div class="attendance-list">
 
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Wilm">
-                Wilm
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Stefan">
-                Stefan
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Mario">
-                Mario
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Maik">
-                Maik
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Claudius">
-                Claudius
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Michael">
-                Michael
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Oliver">
-                Oliver
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Christian">
-                Christian
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Markus">
-                Markus
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Tim">
-                Tim
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Tobias">
-                Tobias
-            </label>
-
-            <label>
-                <input
-                    type="checkbox"
-                    checked
-                    data-player="Bernd">
-                Bernd
-            </label>
+            <label><input type="checkbox" checked data-player="Wilm"> Wilm</label>
+            <label><input type="checkbox" checked data-player="Stefan"> Stefan</label>
+            <label><input type="checkbox" checked data-player="Mario"> Mario</label>
+            <label><input type="checkbox" checked data-player="Maik"> Maik</label>
+            <label><input type="checkbox" checked data-player="Claudius"> Claudius</label>
+            <label><input type="checkbox" checked data-player="Michael"> Michael</label>
+            <label><input type="checkbox" checked data-player="Oliver"> Oliver</label>
+            <label><input type="checkbox" checked data-player="Christian"> Christian</label>
+            <label><input type="checkbox" checked data-player="Markus"> Markus</label>
+            <label><input type="checkbox" checked data-player="Tim"> Tim</label>
+            <label><input type="checkbox" checked data-player="Tobias"> Tobias</label>
+            <label><input type="checkbox" checked data-player="Bernd"> Bernd</label>
 
         </div>
 
@@ -198,10 +115,12 @@
         id="tableSection"
         class="card hidden">
 
-        <h2>Teilnehmer</h2>
+        <h2>Sitzordnung</h2>
 
         <div class="club-subtitle">
+
             KC Kompost 05 • Dingden
+
         </div>
 
         <div
@@ -243,39 +162,13 @@
                         </th>
 
                         <th>
-                            Alle 9
+                            Verlorenes Spiel
                             <br>
                             3,00 €
                         </th>
 
                         <th>
-                            Kranz
-                            <br>
-                            5,00 €
-                        </th>
-
-                        <th>
-                            Kugel einholen
-                            <br>
-                            10,00 €
-                        </th>
-
-                        <th>
-                            Kugel bringen
-                            <br>
-                            3,00 €
-                        </th>
-
-                        <th>
-                            Glocke
-                            <br>
-                            5,00 €
-                        </th>
-
-                        <th>
-                            Arrogantes Kegeln
-                            <br>
-                            5,00 €
+                            Sonstiges
                         </th>
 
                         <th>Summe</th>
@@ -288,7 +181,7 @@
 
                 <tbody id="penaltyTableBody">
 
-                    <!-- Wird dynamisch von app.js erzeugt -->
+                    <!-- app.js -->
 
                 </tbody>
 
@@ -378,34 +271,21 @@
 
 <script>
 
-    if ("serviceWorker" in navigator) {
+if ("serviceWorker" in navigator) {
 
-        window.addEventListener(
-            "load",
-            () => {
+    window.addEventListener(
+        "load",
+        () => {
 
-                navigator.serviceWorker
-                    .register("./service-worker.js")
-                    .then(() => {
+            navigator.serviceWorker
+                .register(
+                    "./service-worker.js"
+                );
 
-                        console.log(
-                            "Service Worker registriert"
-                        );
+        }
+    );
 
-                    })
-                    .catch(error => {
-
-                        console.error(
-                            "Service Worker Fehler:",
-                            error
-                        );
-
-                    });
-
-            }
-        );
-
-    }
+}
 
 </script>
 

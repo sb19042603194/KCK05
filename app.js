@@ -16,12 +16,15 @@ const PLAYERS = [
 const PENALTIES = {
     gosse: 0.70,
     ratte: 3.00,
+    verlorenesSpiel: 3.00,
+
     alle9: 3.00,
     kranz: 5.00,
     kugelEinholen: 10.00,
     kugelBringen: 3.00,
     glocke: 5.00,
-    arrogant: 5.00
+    arrogant: 5.00,
+    verloreneFuchsjagd: 6.00
 };
 
 let activePlayers = [];
@@ -119,13 +122,16 @@ function initializePenaltyData() {
         penaltyData[player] = {
             gosse: 0,
             ratte: 0,
+            verlorenesSpiel: 0,
+
             alle9: 0,
             kranz: 0,
             kugelEinholen: 0,
             kugelBringen: 0,
             glocke: 0,
-            arrogant: 0
-        };
+            arrogant: 0,
+            verloreneFuchsjagd: 0
+};
 
     });
 
