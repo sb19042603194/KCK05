@@ -350,10 +350,6 @@ function buildPenaltyTable() {
                 0,00 €
             </td>
 
-            <td
-                id="avg-${sanitize(player)}">
-                -
-            </td>
         `;
 
         tbody.appendChild(playerRow);
@@ -611,6 +607,9 @@ function finishKegelabend() {
     }
 
     eveningFinished = true;
+    document
+        .getElementById("averageHeader")
+        .classList.remove("hidden");
 
     const grandTotal =
         activePlayers.reduce(
