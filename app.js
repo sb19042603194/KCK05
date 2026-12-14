@@ -607,6 +607,7 @@ function finishKegelabend() {
     }
 
     eveningFinished = true;
+
     document
         .getElementById("averageHeader")
         .classList.remove("hidden");
@@ -623,27 +624,16 @@ function finishKegelabend() {
             ? grandTotal / activePlayers.length
             : 0;
 
+    const absenceTotal =
+        average * absentPlayers.length;
+
+    const finalTotal =
+        grandTotal + absenceTotal;
+
     const tbody =
         document.getElementById(
             "penaltyTableBody"
         );
-
-    const absenceTotal =
-        average *
-        absentPlayers.length;
-
-    const finalTotal =
-        grandTotal +
-        absenceTotal;
-
-    document
-        .getElementById("finalTotal")
-        .textContent =
-        euro(finalTotal);
-
-    document
-        .getElementById("finalTotalContainer")
-        .classList.remove("hidden");
 
     absentPlayers.forEach(player => {
 
@@ -664,8 +654,17 @@ function finishKegelabend() {
         `;
 
         tbody.appendChild(row);
-            
+
     });
+
+    document
+        .getElementById("finalTotal")
+        .textContent =
+        euro(finalTotal);
+
+    document
+        .getElementById("finalTotalContainer")
+        .classList.remove("hidden");
 
     document
         .getElementById("finishButton")
