@@ -628,6 +628,23 @@ function finishKegelabend() {
             "penaltyTableBody"
         );
 
+    const absenceTotal =
+        average *
+        absentPlayers.length;
+
+    const finalTotal =
+        grandTotal +
+        absenceTotal;
+
+    document
+        .getElementById("finalTotal")
+        .textContent =
+        euro(finalTotal);
+
+    document
+        .getElementById("finalTotalContainer")
+        .classList.remove("hidden");
+
     absentPlayers.forEach(player => {
 
         const row =
@@ -647,7 +664,7 @@ function finishKegelabend() {
         `;
 
         tbody.appendChild(row);
-
+            
     });
 
     document

@@ -422,6 +422,21 @@ td {
     background: #b71c1c;
 }
 
+#finalTotalContainer {
+
+    margin-top: 15px;
+
+    text-align: center;
+
+    font-family:
+        "Patrick Hand",
+        cursive;
+
+    font-size: 2rem;
+
+    color: #1b5e20;
+}
+
 /* =====================================================
    SONSTIGES
 ===================================================== */
