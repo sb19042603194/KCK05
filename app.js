@@ -533,8 +533,10 @@ function calculatePlayerSum(player) {
 
     const data =
         penaltyData[player];
+    
+        const STARTGEBUEHR = 5.00;
 
-    let sum =
+    let sum = STARTGEBUEHR +
         data.gosse *
         PENALTIES.gosse +
 
