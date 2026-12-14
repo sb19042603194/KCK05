@@ -13,6 +13,8 @@ const PLAYERS = [
     "Bernd"
 ];
 
+const STARTGEBUEHR = 5.00;
+
 const PENALTIES = {
     gosse: 0.70,
     ratte: 3.00,
@@ -31,6 +33,22 @@ let activePlayers = [];
 let absentPlayers = [];
 let penaltyData = {};
 let eveningFinished = false;
+let currentPaymentPlayer = null;
+
+const ACCOUNT_PLAYERS = [
+    "Wilm",
+    "Stefan",
+    "Mario",
+    "Maik",
+    "Claudius",
+    "Michael",
+    "Oliver",
+    "Christian",
+    "Markus",
+    "Tim",
+    "Tobias",
+    "Bernd"
+];
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -41,6 +59,51 @@ document.addEventListener("DOMContentLoaded", () => {
     document
         .getElementById("finishButton")
         .addEventListener("click", finishKegelabend);
+
+    document
+        .getElementById(
+            "resetHistoryButton"
+        )
+        .addEventListener(
+            "click",
+            resetHistory
+        );
+
+loadHistoryTable();
+
+document
+    .querySelectorAll(".player-header")
+    .forEach(header => {
+
+        header.addEventListener(
+            "click",
+            () => {
+                openPaymentDialog(
+                    header.dataset.player
+                );
+            }
+        );
+
+    });
+
+document
+    .getElementById(
+        "savePaymentButton"
+    )
+    .addEventListener(
+        "click",
+        savePayment
+    );
+
+document
+    .getElementById(
+        "cancelPaymentButton"
+    )
+    .addEventListener(
+        "click",
+        closePaymentDialog
+    );
+
 
 });
 
@@ -533,8 +596,6 @@ function calculatePlayerSum(player) {
 
     const data =
         penaltyData[player];
-    
-        const STARTGEBUEHR = 5.00;
 
     let sum = STARTGEBUEHR +
         data.gosse *
@@ -668,6 +729,20 @@ function finishKegelabend() {
         .getElementById("finalTotalContainer")
         .classList.remove("hidden");
 
+    saveEveningToHistory(
+        average
+    );
+
+    document
+        .getElementById(
+            "historySection"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+    loadHistoryTable();
+
     document
         .getElementById("finishButton")
         .disabled = true;
@@ -690,4 +765,334 @@ function sanitize(name) {
         .toLowerCase()
         .replace(/\s+/g, "-")
         .replace(/[^a-z0-9-]/g, "");
+
+}
+function saveEveningToHistory(
+    average
+) {
+
+    const history =
+        JSON.parse(
+            localStorage.getItem(
+                "kck05-history"
+            ) || "[]"
+        );
+
+    const today =
+        new Date()
+            .toLocaleDateString(
+                "de-DE"
+            );
+
+    const entry = {
+
+        date: today,
+
+        values: {}
+
+    };
+
+    ACCOUNT_PLAYERS.forEach(
+        player => {
+
+            if (
+                activePlayers.includes(
+                    player
+                )
+            ) {
+
+                entry.values[player] =
+                    -calculatePlayerSum(
+                        player
+                    );
+
+            } else {
+
+                entry.values[player] =
+                    -average;
+
+            }
+
+        }
+    );
+
+    const exists =
+        history.some(item =>
+            item.date === today
+        );
+
+    if (!exists) {
+        history.push(entry);
+    }
+
+    history.push(entry);
+
+    localStorage.setItem(
+        "kck05-history",
+        JSON.stringify(history)
+    );
+
+}function loadHistoryTable() {
+
+    const history =
+        JSON.parse(
+            localStorage.getItem(
+                "kck05-history"
+            ) || "[]"
+        );
+
+    const payments =
+        JSON.parse(
+            localStorage.getItem(
+                "kck05-payments"
+            ) || "{}"
+        );
+
+    const tbody =
+        document.getElementById(
+            "historyTableBody"
+        );
+
+    if (!tbody) {
+        return;
+    }
+
+    tbody.innerHTML = "";
+
+    const saldo = {};
+
+    ACCOUNT_PLAYERS.forEach(
+        player => {
+
+            saldo[player] = 0;
+
+        }
+    );
+
+    history.forEach(entry => {
+
+        const row =
+            document.createElement(
+                "tr"
+            );
+
+        let html =
+            `<td>${entry.date}</td>`;
+
+        ACCOUNT_PLAYERS.forEach(
+            player => {
+
+                const value =
+                    entry.values[player]
+                    || 0;
+
+                saldo[player] += value;
+
+                html +=
+                    `<td>${euro(value)}</td>`;
+
+            }
+        );
+
+        row.innerHTML = html;
+
+        tbody.appendChild(row);
+
+    });
+
+    Object.keys(payments)
+        .forEach(player => {
+
+            saldo[player] +=
+                payments[player];
+
+        });
+
+    ACCOUNT_PLAYERS.forEach(
+        player => {
+
+            const cell =
+                document.getElementById(
+                    "saldo-" + player
+                );
+
+            if (!cell) {
+                return;
+            }
+
+            const value =
+                saldo[player];
+
+            cell.textContent =
+                euro(value);
+
+            cell.classList.remove(
+                "balance-positive",
+                "balance-negative",
+                "balance-zero"
+            );
+
+            if (value < 0) {
+
+                cell.classList.add(
+                    "balance-negative"
+                );
+
+            } else if (value > 0) {
+
+                cell.classList.add(
+                    "balance-positive"
+                );
+
+            } else {
+
+                cell.classList.add(
+                    "balance-zero"
+                );
+
+            }
+
+        }
+    );
+
+}function openPaymentDialog(
+    player
+) {
+
+    currentPaymentPlayer =
+        player;
+
+    document
+        .getElementById(
+            "paymentTitle"
+        )
+        .textContent =
+        "Einzahlung " +
+        player;
+
+    document
+        .getElementById(
+            "paymentAmount"
+        )
+        .value = "";
+
+    document
+        .getElementById(
+            "paymentModal"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+}function closePaymentDialog() {
+
+    document
+        .getElementById(
+            "paymentModal"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+}function savePayment() {
+
+    const amount =
+        parseFloat(
+            document
+                .getElementById(
+                    "paymentAmount"
+                )
+                .value
+        );
+
+    if (
+        isNaN(amount)
+    ) {
+        return;
+    }
+
+    const payments =
+        JSON.parse(
+            localStorage.getItem(
+                "kck05-payments"
+            ) || "{}"
+        );
+
+    payments[
+        currentPaymentPlayer
+    ] =
+        (
+            payments[
+                currentPaymentPlayer
+            ] || 0
+        ) + amount;
+
+    localStorage.setItem(
+        "kck05-payments",
+        JSON.stringify(payments)
+    );
+
+    closePaymentDialog();
+
+    loadHistoryTable();
+
+}function resetHistory() {
+
+    const confirmReset =
+        confirm(
+            "Soll die komplette Historie inklusive aller Einzahlungen wirklich gelöscht werden?"
+        );
+
+    if (!confirmReset) {
+        return;
+    }
+
+    localStorage.removeItem(
+        "kck05-history"
+    );
+
+    localStorage.removeItem(
+        "kck05-payments"
+    );
+
+    const tbody =
+        document.getElementById(
+            "historyTableBody"
+        );
+
+    if (tbody) {
+        tbody.innerHTML = "";
+    }
+
+    ACCOUNT_PLAYERS.forEach(
+        player => {
+
+            const cell =
+                document.getElementById(
+                    "saldo-" + player
+                );
+
+            if (!cell) {
+                return;
+            }
+
+            cell.textContent =
+                "0,00 €";
+
+            cell.classList.remove(
+                "balance-positive",
+                "balance-negative"
+            );
+
+            cell.classList.add(
+                "balance-zero"
+            );
+
+        }
+    );
+
+    alert(
+        "Historie wurde gelöscht."
+    );
+
 }

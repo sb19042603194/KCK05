@@ -206,14 +206,14 @@
             <strong id="grandTotal">
                 0,00 €
             </strong>
+
+            <div
+                id="finalTotalContainer"
+                class="hidden">
             
             <span>
                 Gesamte Strafgelder inkl. Durchschnittsbeträge:
             </span>
-            
-            <div
-                id="finalTotalContainer"
-                class="hidden">
 
                 <strong id="finalTotal">
                     0,00 €
@@ -221,6 +221,145 @@
 
             </div>
         </div>
+
+        <section
+            id="historySection"
+            class="card hidden">
+
+            <h2>KCK05 Strafenkonto</h2>
+
+            <div class="history-actions">
+
+                <button
+                    id="resetHistoryButton"
+                    class="primary-button danger-button">
+
+                    🗑 Historie zurücksetzen
+
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="historyTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Datum</th>
+
+                            <th
+                                class="player-header"
+                                data-player="Wilm">
+                                Wilm
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Stefan">
+                                Stefan
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Mario">
+                                Mario
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Maik">
+                                Maik
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Claudius">
+                                Claudius
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Michael">
+                                Michael
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Oliver">
+                                Oliver
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Christian">
+                                Christian
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Markus">
+                                Markus
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Tim">
+                                Tim
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Tobias">
+                                Tobias
+                            </th>
+
+                            <th
+                                class="player-header"
+                                data-player="Bernd">
+                                Bernd
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="historyTableBody">
+
+                    </tbody>
+
+                    <tfoot>
+
+                        <tr
+                            id="balanceRow">
+
+                            <th>Saldo</th>
+
+                            <th id="saldo-Wilm">0,00 €</th>
+                            <th id="saldo-Stefan">0,00 €</th>
+                            <th id="saldo-Mario">0,00 €</th>
+                            <th id="saldo-Maik">0,00 €</th>
+                            <th id="saldo-Claudius">0,00 €</th>
+                            <th id="saldo-Michael">0,00 €</th>
+                            <th id="saldo-Oliver">0,00 €</th>
+                            <th id="saldo-Christian">0,00 €</th>
+                            <th id="saldo-Markus">0,00 €</th>
+                            <th id="saldo-Tim">0,00 €</th>
+                            <th id="saldo-Tobias">0,00 €</th>
+                            <th id="saldo-Bernd">0,00 €</th>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </section>
 
         <div class="finish-container">
 
@@ -301,6 +440,48 @@ if ("serviceWorker" in navigator) {
 }
 
 </script>
+
+<div
+    id="paymentModal"
+    class="modal hidden">
+
+    <div class="modal-content">
+
+        <h3 id="paymentTitle">
+
+            Einzahlung
+
+        </h3>
+
+        <input
+            type="number"
+            step="0.01"
+            id="paymentAmount"
+            placeholder="Betrag in €">
+
+        <div class="modal-buttons">
+
+            <button
+                id="savePaymentButton"
+                class="primary-button">
+
+                Speichern
+
+            </button>
+
+            <button
+                id="cancelPaymentButton"
+                class="primary-button">
+
+                Abbrechen
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>
