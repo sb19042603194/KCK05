@@ -829,7 +829,7 @@ async function saveEveningToHistory(
 
     if (
         existing &&
-      // existing.length > 0
+      existing.length > 0
     ) {
         return;
     }
