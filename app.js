@@ -13,6 +13,18 @@ const PLAYERS = [
     "Bernd"
 ];
 
+const SUPABASE_URL =
+"https://gdwvrwcmhdurwfmnvpbj.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_XS7nYwMv8-tw2usbzVBv3A_h4Xqw2ER";
+
+const supabase =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
 const STARTGEBUEHR = 5.00;
 
 const PENALTIES = {
@@ -69,7 +81,9 @@ document.addEventListener("DOMContentLoaded", () => {
             resetHistory
         );
 
-loadHistoryTable();
+loadHistoryTable().catch(
+    console.error
+);
 
 document
     .querySelectorAll(".player-header")
@@ -663,7 +677,7 @@ function updateAllTotals() {
         euro(grandTotal);
 }
 
-function finishKegelabend() {
+async function finishKegelabend() {
 
     if (eveningFinished) {
         return;
@@ -729,9 +743,9 @@ function finishKegelabend() {
         .getElementById("finalTotalContainer")
         .classList.remove("hidden");
 
-    saveEveningToHistory(
-        average
-    );
+await saveEveningToHistory(
+    average
+);
 
     document
         .getElementById(
@@ -741,7 +755,7 @@ function finishKegelabend() {
             "hidden"
         );
 
-    loadHistoryTable();
+    await loadHistoryTable();
 
     document
         .getElementById("finishButton")
@@ -767,16 +781,10 @@ function sanitize(name) {
         .replace(/[^a-z0-9-]/g, "");
 
 }
-function saveEveningToHistory(
+
+async function saveEveningToHistory(
     average
 ) {
-
-    const history =
-        JSON.parse(
-            localStorage.getItem(
-                "kck05-history"
-            ) || "[]"
-        );
 
     const today =
         new Date()
@@ -785,11 +793,8 @@ function saveEveningToHistory(
             );
 
     const entry = {
-
         date: today,
-
         values: {}
-
     };
 
     ACCOUNT_PLAYERS.forEach(
@@ -816,37 +821,77 @@ function saveEveningToHistory(
         }
     );
 
-    const exists =
-        history.some(item =>
-            item.date === today
-        );
+    const { data: existing } =
+        await supabase
+            .from("history")
+            .select("id,date")
+            .eq("date", today);
 
-    if (!exists) {
-        history.push(entry);
+    if (
+        existing &&
+      // existing.length > 0
+    ) {
+        return;
     }
 
-    history.push(entry);
+    const { error } =
+        await supabase
+            .from("history")
+            .insert({
+                date: today,
+                values: entry.values
+            });
 
-    localStorage.setItem(
-        "kck05-history",
-        JSON.stringify(history)
-    );
+    if (error) {
 
-}function loadHistoryTable() {
-
-    const history =
-        JSON.parse(
-            localStorage.getItem(
-                "kck05-history"
-            ) || "[]"
+        console.error(
+            "Fehler beim Speichern:",
+            error
         );
 
-    const payments =
-        JSON.parse(
-            localStorage.getItem(
-                "kck05-payments"
-            ) || "{}"
+    }
+
+}
+
+async function loadHistoryTable() {
+
+    const {
+        data: history,
+        error: historyError
+    } = await supabase
+        .from("history")
+        .select("*")
+        .order(
+            "created_at",
+            {
+                ascending: true
+            }
         );
+
+    const {
+        data: payments,
+        error: paymentError
+    } = await supabase
+        .from("payments")
+        .select("*");
+
+    if (historyError) {
+
+        console.error(
+            historyError
+        );
+
+        return;
+    }
+
+    if (paymentError) {
+
+        console.error(
+            paymentError
+        );
+
+        return;
+    }
 
     const tbody =
         document.getElementById(
@@ -888,8 +933,11 @@ function saveEveningToHistory(
 
                 saldo[player] += value;
 
-                html +=
-                    `<td>${euro(value)}</td>`;
+                html += `
+                    <td>
+                        ${euro(value)}
+                    </td>
+                `;
 
             }
         );
@@ -900,13 +948,15 @@ function saveEveningToHistory(
 
     });
 
-    Object.keys(payments)
-        .forEach(player => {
+    payments.forEach(payment => {
 
-            saldo[player] +=
-                payments[player];
+        saldo[
+            payment.player
+        ] += Number(
+            payment.amount
+        );
 
-        });
+    });
 
     ACCOUNT_PLAYERS.forEach(
         player => {
@@ -955,7 +1005,9 @@ function saveEveningToHistory(
         }
     );
 
-}function openPaymentDialog(
+}
+
+function openPaymentDialog(
     player
 ) {
 
@@ -993,8 +1045,9 @@ function saveEveningToHistory(
         .classList.add(
             "hidden"
         );
+    }
 
-}function savePayment() {
+async function savePayment() {
 
     const amount =
         parseFloat(
@@ -1011,32 +1064,38 @@ function saveEveningToHistory(
         return;
     }
 
-    const payments =
-        JSON.parse(
-            localStorage.getItem(
-                "kck05-payments"
-            ) || "{}"
+    const { error } =
+        await supabase
+            .from("payments")
+            .insert({
+
+                player:
+                    currentPaymentPlayer,
+
+                amount:
+                    amount
+
+            });
+
+    if (error) {
+
+        console.error(
+            error
         );
 
-    payments[
-        currentPaymentPlayer
-    ] =
-        (
-            payments[
-                currentPaymentPlayer
-            ] || 0
-        ) + amount;
+        alert(
+            "Einzahlung konnte nicht gespeichert werden."
+        );
 
-    localStorage.setItem(
-        "kck05-payments",
-        JSON.stringify(payments)
-    );
+        return;
+    }
 
     closePaymentDialog();
 
-    loadHistoryTable();
+    await loadHistoryTable();
 
-}function resetHistory() {
+}
+async function resetHistory() {
 
     const confirmReset =
         confirm(
@@ -1047,13 +1106,34 @@ function saveEveningToHistory(
         return;
     }
 
-    localStorage.removeItem(
-        "kck05-history"
-    );
+    const { error: historyError } =
+        await supabase
+            .from("history")
+            .delete()
+            .neq("id", 0);
 
-    localStorage.removeItem(
-        "kck05-payments"
-    );
+    const { error: paymentError } =
+        await supabase
+            .from("payments")
+            .delete()
+            .neq("id", 0);
+
+    if (
+        historyError ||
+        paymentError
+    ) {
+
+        console.error(
+            historyError,
+            paymentError
+        );
+
+        alert(
+            "Fehler beim Löschen."
+        );
+
+        return;
+    }
 
     const tbody =
         document.getElementById(
