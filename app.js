@@ -19,7 +19,8 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_XS7nYwMv8-tw2usbzVBv3A_h4Xqw2ER";
 
-const supabase =
+
+const supabaseClient =
     window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_KEY
@@ -822,7 +823,7 @@ async function saveEveningToHistory(
     );
 
     const { data: existing } =
-        await supabase
+        await supabaseClient
             .from("history")
             .select("id,date")
             .eq("date", today);
@@ -835,7 +836,7 @@ async function saveEveningToHistory(
     }
 
     const { error } =
-        await supabase
+        await supabaseClient
             .from("history")
             .insert({
                 date: today,
@@ -858,7 +859,7 @@ async function loadHistoryTable() {
     const {
         data: history,
         error: historyError
-    } = await supabase
+    } = await supabaseClient
         .from("history")
         .select("*")
         .order(
@@ -871,7 +872,7 @@ async function loadHistoryTable() {
     const {
         data: payments,
         error: paymentError
-    } = await supabase
+    } = await supabaseClient
         .from("payments")
         .select("*");
 
@@ -1065,7 +1066,7 @@ async function savePayment() {
     }
 
     const { error } =
-        await supabase
+        await supabaseClient
             .from("payments")
             .insert({
 
@@ -1107,13 +1108,13 @@ async function resetHistory() {
     }
 
     const { error: historyError } =
-        await supabase
+        await supabaseClient
             .from("history")
             .delete()
             .neq("id", 0);
 
     const { error: paymentError } =
-        await supabase
+        await supabaseClient
             .from("payments")
             .delete()
             .neq("id", 0);
