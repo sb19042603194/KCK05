@@ -19,7 +19,6 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_XS7nYwMv8-tw2usbzVBv3A_h4Xqw2ER";
 
-
 const supabaseClient =
     window.supabase.createClient(
         SUPABASE_URL,
@@ -80,6 +79,14 @@ document.addEventListener("DOMContentLoaded", () => {
         .addEventListener(
             "click",
             resetHistory
+        );
+
+
+    document
+        .getElementById("openHistoryButton")
+        .addEventListener(
+            "click",
+            toggleHistoryBeforeStart
         );
 
 loadHistoryTable().catch(
@@ -170,6 +177,10 @@ function startKegelabend() {
     initializePenaltyData();
 
     document
+        .getElementById("historySection")
+        .classList.add("hidden");
+
+    document
         .getElementById("setupSection")
         .classList.add("hidden");
 
@@ -213,6 +224,58 @@ function initializePenaltyData() {
 
     });
 
+}
+
+async function toggleHistoryBeforeStart() {
+
+    const historySection =
+        document.getElementById("historySection");
+
+    const button =
+        document.getElementById("openHistoryButton");
+
+    const isHidden =
+        historySection.classList.contains("hidden");
+
+    if (isHidden) {
+
+        historySection.classList.remove("hidden");
+
+        button.textContent =
+            "Strafenkonto schließen";
+
+        button.setAttribute("aria-expanded", "true");
+
+        try {
+
+            await loadHistoryTable();
+
+        } catch (error) {
+
+            console.error(
+                "Fehler beim Laden des Strafenkontos:",
+                error
+            );
+
+            alert(
+                "Das Strafenkonto konnte nicht geladen werden."
+            );
+        }
+
+        historySection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } else {
+
+        historySection.classList.add("hidden");
+
+        button.textContent =
+            "Strafenkonto öffnen";
+
+        button.setAttribute("aria-expanded", "false");
+    }
 }
 
 function buildVirtualTable() {

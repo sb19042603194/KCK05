@@ -99,13 +99,29 @@
 
         </div>
 
+    <div class="start-actions">
+
         <button
             id="startButton"
+            type="button"
             class="primary-button">
 
             Kegelabend starten
 
         </button>
+
+        <button
+            id="openHistoryButton"
+            type="button"
+            class="primary-button history-open-button"
+            aria-controls="historySection"
+            aria-expanded="false">
+
+            Strafenkonto öffnen
+
+        </button>
+
+    </div>
 
     </section>
 
@@ -222,7 +238,21 @@
             </div>
         </div>
 
-        <section
+        <div class="finish-container">
+
+            <button
+                id="finishButton"
+                class="primary-button">
+
+                🏁 Kegelabend beenden
+
+            </button>
+
+        </div>
+
+    </section>
+
+<section
             id="historySection"
             class="card hidden">
 
@@ -360,20 +390,6 @@
             </div>
 
         </section>
-
-        <div class="finish-container">
-
-            <button
-                id="finishButton"
-                class="primary-button">
-
-                🏁 Kegelabend beenden
-
-            </button>
-
-        </div>
-
-    </section>
 
 </div>
 

@@ -766,3 +766,79 @@ td {
     text-shadow:
         0 0 2px rgba(255,255,255,.2);
 }
+/* ==========================================
+   STARTBUTTONS
+========================================== */
+
+.start-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.start-actions .primary-button {
+
+    margin: 0;
+
+    min-width: 200px;
+}
+
+
+/* ==========================================
+   STRAFENKONTO ÖFFNEN
+========================================== */
+
+.history-open-button {
+
+    background: #315d50;
+
+    color: #ffffff;
+
+    border: 2px solid #24483e;
+
+    font-family:
+        "Patrick Hand",
+        cursive;
+
+    font-size: 1.25rem;
+
+    font-weight: normal;
+
+    transition: background 0.2s ease;
+}
+
+.history-open-button:hover {
+
+    background: #24483e;
+}
+
+
+/* ==========================================
+   SMARTPHONE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .start-actions {
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .start-actions .primary-button {
+
+        width: 100%;
+
+        min-width: 0;
+    }
+}
